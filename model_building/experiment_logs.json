@@ -1,0 +1,68 @@
+[
+    {
+        "model_name": "Decision Tree",
+        "parameters": "{'max_depth': 10, 'min_samples_split': 5, 'min_samples_leaf': 2, 'random_state': 42}",
+        "train_rmse": 224.47429934704968,
+        "test_rmse": 319.83984442171646,
+        "train_mae": 105.0320957910564,
+        "test_mae": 145.53849479063373,
+        "train_r2": 0.9555671108501428,
+        "test_r2": 0.9103455446640616,
+        "training_time": 0.04561114311218262
+    },
+    {
+        "model_name": "Bagging",
+        "parameters": "{'n_estimators': 50, 'random_state': 42, 'n_jobs': -1}",
+        "train_rmse": 108.36392745826511,
+        "test_rmse": 287.1481604282113,
+        "train_mae": 42.04296553495007,
+        "test_mae": 112.25080239589273,
+        "train_r2": 0.9896452223507509,
+        "test_r2": 0.9277365283003209,
+        "training_time": 5.086658477783203
+    },
+    {
+        "model_name": "Random Forest",
+        "parameters": "{'n_estimators': 100, 'max_depth': 15, 'min_samples_split': 5, 'min_samples_leaf': 2, 'random_state': 42, 'n_jobs': -1}",
+        "train_rmse": 178.0044595314181,
+        "test_rmse": 280.2374454946108,
+        "train_mae": 64.8121699543828,
+        "test_mae": 107.90296088697615,
+        "train_r2": 0.9720595710380849,
+        "test_r2": 0.9311729625442029,
+        "training_time": 7.173444747924805
+    },
+    {
+        "model_name": "AdaBoost",
+        "parameters": "{'n_estimators': 100, 'learning_rate': 0.1, 'random_state': 42}",
+        "train_rmse": 476.254511159676,
+        "test_rmse": 474.6482075766579,
+        "train_mae": 371.9422170152274,
+        "test_mae": 371.7828720981301,
+        "train_r2": 0.799991013723298,
+        "test_r2": 0.8025530471315578,
+        "training_time": 3.5337021350860596
+    },
+    {
+        "model_name": "Gradient Boosting",
+        "parameters": "{'n_estimators': 100, 'learning_rate': 0.1, 'max_depth': 5, 'min_samples_split': 5, 'random_state': 42}",
+        "train_rmse": 224.19047444898658,
+        "test_rmse": 284.7197803754237,
+        "train_mae": 95.04587859315396,
+        "test_mae": 122.72183271723573,
+        "train_r2": 0.9556794015445,
+        "test_r2": 0.9289536083757898,
+        "training_time": 2.4046733379364014
+    },
+    {
+        "model_name": "XGBoost (Tuned)",
+        "parameters": "{'learning_rate': 0.05, 'max_depth': 7, 'n_estimators': 100}",
+        "train_rmse": 210.82577609647464,
+        "test_rmse": 283.6918116585743,
+        "train_mae": 81.47242122564167,
+        "test_mae": 115.53155209373217,
+        "train_r2": 0.9608060784212565,
+        "test_r2": 0.9294657022374521,
+        "training_time": 0.3117086887359619
+    }
+]
