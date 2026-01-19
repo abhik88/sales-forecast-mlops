@@ -24,11 +24,20 @@ dataset = load_dataset(f"{HF_USERNAME}/sales-forecast-processed")
 train_df = dataset["train"].to_pandas()
 test_df = dataset["test"].to_pandas()
 
+# Remove any index columns that might exist (defensive coding)
+index_cols = [col for col in train_df.columns if "index" in col.lower()]
+if index_cols:
+    print(f"⚠️ Removing index columns: {index_cols}")
+    train_df = train_df.drop(columns=index_cols, errors="ignore")
+    test_df = test_df.drop(columns=index_cols, errors="ignore")
+
 target_col = "Product_Store_Sales_Total"
 X_train = train_df.drop(columns=[target_col])
 y_train = train_df[target_col]
 X_test = test_df.drop(columns=[target_col])
 y_test = test_df[target_col]
+
+print(f"✅ Training features: {X_train.columns.tolist()}")
 
 # Train XGBoost
 print("⚙️ Training XGBoost...")

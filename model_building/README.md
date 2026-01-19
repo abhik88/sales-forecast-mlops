@@ -18,9 +18,9 @@ This model predicts `Product_Store_Sales_Total` (revenue) based on product and s
 ## Performance Metrics
 | Metric | Train | Test |
 |--------|-------|------|
-| **R²** | 0.9721 | 0.9312 |
-| **RMSE** | 178.00 | 280.24 |
-| **MAE** | 64.81 | 107.90 |
+| **R²** | 0.9714 | 0.9312 |
+| **RMSE** | 179.95 | 280.16 |
+| **MAE** | 65.18 | 107.08 |
 
 ## Features Used
 - Product_Weight

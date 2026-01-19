@@ -10,6 +10,19 @@ MODEL_REPO_ID = "Abhik19/sales-forecast-model"
 MODEL_FILENAME = "best_model.joblib"
 ENCODERS_FILENAME = "encoders.joblib"
 
+# Define feature columns in exact order used during training
+FEATURE_COLUMNS = [
+    "Product_Weight",
+    "Product_Allocated_Area", 
+    "Product_MRP",
+    "Store_Age",
+    "Product_Sugar_Content_Encoded",
+    "Product_Type_Encoded",
+    "Store_Size_Encoded",
+    "Store_Location_City_Type_Encoded",
+    "Store_Type_Encoded"
+]
+
 # Page Setup
 st.set_page_config(
     page_title="Sales Forecast Predictor",
@@ -79,7 +92,7 @@ with col1:
     
     product_sugar_content = st.selectbox(
         "Sugar Content",
-        ["Low Fat", "Regular", "No Sugar"]
+        ["Low Sugar", "Regular", "No Sugar"]
     )
     
     product_type = st.selectbox(
@@ -113,7 +126,7 @@ with col2:
     
     store_type = st.selectbox(
         "Store Type",
-        ["Supermarket Type1", "Supermarket Type2", "Supermarket Type3", "Grocery Store"]
+        ["Supermarket Type1", "Supermarket Type2", "Departmental Store", "Food Mart"]
     )
 
 st.divider()
@@ -122,47 +135,34 @@ st.divider()
 if st.button("🔮 Predict Sales Revenue", type="primary", use_container_width=True):
     with st.spinner("Calculating prediction..."):
         
-        # Encode categorical features
-        try:
-            sugar_encoded = encoders["Product_Sugar_Content"].transform([product_sugar_content])[0]
-        except:
-            sugar_encoded = 0
+        # Encode categorical features safely
+        def safe_encode(encoder_dict, key, value, default=0):
+            try:
+                return encoder_dict[key].transform([value])[0]
+            except:
+                return default
         
-        try:
-            type_encoded = encoders["Product_Type"].transform([product_type])[0]
-        except:
-            type_encoded = 0
+        sugar_encoded = safe_encode(encoders, "Product_Sugar_Content", product_sugar_content, 0)
+        type_encoded = safe_encode(encoders, "Product_Type", product_type, 0)
+        size_encoded = safe_encode(encoders, "Store_Size", store_size, 1)
+        location_encoded = safe_encode(encoders, "Store_Location_City_Type", store_location_city_type, 1)
+        store_type_encoded = safe_encode(encoders, "Store_Type", store_type, 1)
         
-        try:
-            size_encoded = encoders["Store_Size"].transform([store_size])[0]
-        except:
-            size_encoded = 1
+        # Create input array in exact feature order (use numpy array to avoid feature name issues)
+        input_values = np.array([[
+            product_weight,
+            product_allocated_area,
+            product_mrp,
+            store_age,
+            sugar_encoded,
+            type_encoded,
+            size_encoded,
+            location_encoded,
+            store_type_encoded
+        ]])
         
-        try:
-            location_encoded = encoders["Store_Location_City_Type"].transform([store_location_city_type])[0]
-        except:
-            location_encoded = 1
-        
-        try:
-            store_type_encoded = encoders["Store_Type"].transform([store_type])[0]
-        except:
-            store_type_encoded = 1
-        
-        # Create input DataFrame
-        input_data = pd.DataFrame({
-            "Product_Weight": [product_weight],
-            "Product_Allocated_Area": [product_allocated_area],
-            "Product_MRP": [product_mrp],
-            "Store_Age": [store_age],
-            "Product_Sugar_Content_Encoded": [sugar_encoded],
-            "Product_Type_Encoded": [type_encoded],
-            "Store_Size_Encoded": [size_encoded],
-            "Store_Location_City_Type_Encoded": [location_encoded],
-            "Store_Type_Encoded": [store_type_encoded]
-        })
-        
-        # Make prediction
-        prediction = model.predict(input_data)[0]
+        # Make prediction using numpy array
+        prediction = model.predict(input_values)[0]
         
         # Display result
         st.divider()
@@ -171,7 +171,8 @@ if st.button("🔮 Predict Sales Revenue", type="primary", use_container_width=T
         
         # Show input summary
         with st.expander("📊 View Input Data"):
-            st.dataframe(input_data.T.rename(columns={0: "Value"}))
+            input_df = pd.DataFrame([input_values[0]], columns=FEATURE_COLUMNS)
+            st.dataframe(input_df.T.rename(columns={0: "Value"}))
 
 st.divider()
 st.markdown("**Built with:** MLOps Pipeline | Streamlit | Hugging Face")
